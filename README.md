@@ -1,5 +1,7 @@
 # AI Hotel Concierge: website chat + WhatsApp bot
 
+**Live demo and overview:** https://aarseniev.github.io/ai-hotel-chatbot/ (try the chat right in the browser)
+
 A virtual receptionist for a hotel (or any small business that takes bookings).
 Guests ask questions on the website or on WhatsApp, in their own language; the assistant
 answers from the hotel's own facts, checks room availability, quotes prices, collects

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Hotel Concierge · website chat + WhatsApp bot</title>
+  <meta name="description" content="AI receptionist for hotels and small businesses: answers guests in their language, checks availability, collects booking requests, hands off to staff. Website widget and WhatsApp.">
+  <meta property="og:image" content="assets/cover.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">AI chatbot · Website + WhatsApp</div>
+      <h1>A virtual receptionist that answers guests 24/7 and turns chats into bookings</h1>
+      <p class="lead">Guests ask about rooms, prices, parking or pets in their own language. The assistant answers
+        from the hotel's own facts, checks free rooms for their dates, collects a booking request and calls a
+        person when it should.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#try">Try the demo</a>
+        <a class="btn" href="https://github.com/Aarseniev/ai-hotel-chatbot">Source code</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Claude API · tool use</span><span class="chip">FastAPI</span>
+        <span class="chip">WhatsApp Cloud API</span><span class="chip">Embeddable JS widget</span>
+        <span class="chip">SQLite</span><span class="chip">15 automated tests</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>See it work</h2>
+      <p class="sub">A guest checks availability, picks a room and leaves a booking request in under a minute.</p>
+      <div class="media"><img src="assets/demo.gif" alt="Chat widget: guest asks for a room, gets prices and books" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap">
+      <h2>Try it yourself</h2>
+      <p class="sub">Press the chat button in the bottom-right corner. Ideas: “Room for 2 next weekend”, “Чи є паркінг?”,
+        “Kann ich meinen Hund mitbringen?”, “I'd like to talk to a person”, or the “Book a room” form.</p>
+      <div class="note">Demo mode: on this page the replies are scripted in your browser, so it works without a server or API key.
+        The production bot sends the same requests to the backend, where Claude writes each answer and calls the
+        availability and booking tools.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">Built for hotels, guesthouses, apartments, clinics and salons: anything with services, prices and bookings.</p>
+      <div class="grid">
+        <div class="card"><h3>Answers from your facts</h3><p>Rooms, prices, policies and FAQ live in one config file. No made-up answers: unknown questions go to staff.</p></div>
+        <div class="card"><h3>Speaks the guest's language</h3><p>English, Ukrainian, German, French, Spanish, Polish and more, without separate scripts.</p></div>
+        <div class="card"><h3>Live availability</h3><p>Checks free rooms for exact dates, understands “next Friday”, quotes the total price.</p></div>
+        <div class="card"><h3>Booking requests</h3><p>Collects name, contact and details, reads them back, saves the request only after the guest confirms. Never asks for card data.</p></div>
+        <div class="card"><h3>Human handoff</h3><p>Complaints, groups or “let me talk to a person”: reception gets a Telegram alert and the bot steps aside.</p></div>
+        <div class="card"><h3>Website + WhatsApp</h3><p>One script tag on any site; WhatsApp through Meta's official Cloud API with signed webhooks.</p></div>
+        <div class="card"><h3>Keeps working without AI</h3><p>If the AI service is down or not configured, rule-based answers and the booking form still work.</p></div>
+        <div class="card"><h3>Reception API</h3><p>List, confirm or cancel booking requests; return a guest from staff back to the bot.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Screens</h2>
+      <div class="shots">
+        <figure><div class="media"><img src="assets/chat.png" alt="Availability and prices in the chat" loading="lazy"></div><figcaption>Availability check with totals</figcaption></figure>
+        <figure><div class="media"><img src="assets/multilang.png" alt="Answers in Ukrainian and German" loading="lazy"></div><figcaption>Guests write in their own language</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>The widget or WhatsApp sends the guest's message to a FastAPI backend.</li>
+        <li>Claude reads the hotel fact sheet and the conversation, and decides whether to answer or call a tool: <code>check_availability</code>, <code>create_booking_request</code> or <code>handoff_to_human</code>.</li>
+        <li>Tools run against the hotel's database and validate every input (past dates, capacity, overbooking).</li>
+        <li>Reception gets new requests and handoffs in Telegram and through a small admin API.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer><div class="wrap">Source code, setup guide and tests: <a href="https://github.com/Aarseniev/ai-hotel-chatbot">github.com/Aarseniev/ai-hotel-chatbot</a></div></footer>
+
+  <script src="demo-api.js"></script>
+  <script src="widget.js" data-api="" data-accent="#3b7bd8" defer></script>
+</body>
+</html>
