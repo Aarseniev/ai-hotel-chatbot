@@ -107,7 +107,7 @@
     const s = state[session] = state[session] || { step: "idle", lang: "en" };
     const L = s.lang = lang(text);
     const low = text.toLowerCase();
-    if (/human|person|manager|reception|complain|людин|менеджер|адмін|скарг|mitarbeiter|beschwerde/.test(low)) {
+    if (/\bhuman\b|\b(a|real|live) person\b|\bmanager\b|\breception\b|complain|живою людин|менеджер|адміністратор|скарг|mitarbeiter|beschwerde|rezeption/.test(low)) {
       s.step = "idle"; return { text: T.human[L], handoff: true };
     }
     if (s.step === "contact" && (/@/.test(text) || (text.match(/\d/g) || []).length >= 6)) {
