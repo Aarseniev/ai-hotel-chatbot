@@ -1,0 +1,91 @@
+# Everything the assistant knows about the property. Edit this file for a new client;
+# no code changes are needed.
+
+[hotel]
+name = "Hotel Aurora"
+city = "Lviv, Ukraine"
+address = "12 Rynok Square, Lviv 79008"
+phone = "+380 32 000 00 00"
+email = "stay@aurora-hotel.example"
+currency = "EUR"
+check_in = "14:00"
+check_out = "12:00"
+timezone = "Europe/Kyiv"
+languages = ["English", "Ukrainian", "German", "French", "Spanish", "Polish"]
+
+[[rooms]]
+id = "standard"
+name = "Standard Double"
+price = 85
+capacity = 2
+count = 8
+description = "18 m², queen bed, rain shower, city view."
+
+[[rooms]]
+id = "superior"
+name = "Superior King"
+price = 120
+capacity = 2
+count = 6
+description = "26 m², king bed, bathtub, view of Rynok Square, Nespresso machine."
+
+[[rooms]]
+id = "family"
+name = "Family Suite"
+price = 175
+capacity = 4
+count = 3
+description = "40 m², bedroom with king bed plus living room with sofa bed, kitchenette."
+
+[[rooms]]
+id = "loft"
+name = "Attic Loft"
+price = 210
+capacity = 2
+count = 1
+description = "45 m² under the roof beams, king bed, freestanding bath, private terrace."
+
+[[faq]]
+topic = "breakfast"
+keywords = ["breakfast", "сніданок", "frühstück", "petit-déjeuner", "desayuno", "śniadanie"]
+answer = "Breakfast buffet is served 07:00–10:30 in the courtyard restaurant. It is included in every rate."
+
+[[faq]]
+topic = "parking"
+keywords = ["parking", "park", "car", "паркінг", "парковка", "parken", "garage", "aparcamiento"]
+answer = "Private underground parking is available 150 m from the hotel for €15 per night. Please reserve it in advance."
+
+[[faq]]
+topic = "airport"
+keywords = ["airport", "transfer", "taxi", "аеропорт", "трансфер", "flughafen", "aéroport", "aeropuerto"]
+answer = "Lviv airport is 8 km away (about 20 minutes). We arrange a private transfer for €20 each way."
+
+[[faq]]
+topic = "pets"
+keywords = ["pet", "pets", "dog", "cat", "тварин", "собак", "hund", "chien", "perro"]
+answer = "Small pets up to 10 kg are welcome for €15 per night. Please tell us when you book."
+
+[[faq]]
+topic = "wifi"
+keywords = ["wifi", "wi-fi", "internet", "інтернет", "wlan"]
+answer = "Free high-speed Wi-Fi is available in all rooms and public areas."
+
+[[faq]]
+topic = "cancellation"
+keywords = ["cancel", "cancellation", "refund", "скасув", "повернення", "storno", "stornierung", "annulation", "cancelación"]
+answer = "Free cancellation up to 48 hours before arrival. Later cancellations or no-shows are charged one night."
+
+[[faq]]
+topic = "check-in"
+keywords = ["check-in", "check in", "check-out", "check out", "arrival", "заїзд", "виїзд", "late", "early"]
+answer = "Check-in is from 14:00, check-out until 12:00. Early check-in and late check-out are free when the room is ready, otherwise €25."
+
+[[faq]]
+topic = "shelter"
+keywords = ["shelter", "air raid", "alarm", "укриття", "тривога", "luftalarm", "bunker"]
+answer = "The hotel has its own equipped shelter in the basement with Wi-Fi, water and seating. Staff guide guests there during air-raid alerts."
+
+[[faq]]
+topic = "payment"
+keywords = ["pay", "payment", "card", "cash", "оплат", "картк", "zahlung", "paiement", "pago"]
+answer = "We accept Visa, Mastercard, Apple Pay, Google Pay and cash (UAH or EUR). Payment is taken at the hotel."

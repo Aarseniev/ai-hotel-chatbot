@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+
+# never commit credentials
+*.key
+*.pem
+credentials*.json
+service_account*.json
+

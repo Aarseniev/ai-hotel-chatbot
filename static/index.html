@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Aurora · AI concierge demo</title>
+  <style>
+    body{margin:0;font:16px/1.6 Georgia,serif;color:#2b2420;background:#f4efe9}
+    header{background:linear-gradient(rgba(30,20,10,.55),rgba(30,20,10,.55)),#6d4c33;color:#fff;
+      padding:90px 24px;text-align:center}
+    header h1{font-size:44px;margin:0 0 8px;letter-spacing:1px}
+    main{max-width:860px;margin:0 auto;padding:40px 24px}
+    .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+    .rooms div{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .demo{background:#fff8e6;border:1px solid #edd9a3;border-radius:12px;padding:16px 20px;font-family:system-ui,sans-serif;font-size:14px}
+    code{background:#f1e7d8;padding:1px 5px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hotel Aurora</h1>
+    <p>Boutique hotel on Rynok Square, Lviv</p>
+  </header>
+  <main>
+    <div class="demo">
+      <b>Demo.</b> This page is a stand-in for a client's website. The chat button in the
+      bottom-right corner is the embeddable assistant: one <code>&lt;script&gt;</code> tag.
+      Try: “Do you have a room for 2 next Friday to Sunday?”, “Чи є паркінг?”,
+      “Kann ich meinen Hund mitbringen?”, “I want to speak to a manager”.
+    </div>
+    <h2>Rooms</h2>
+    <div class="rooms">
+      <div><b>Standard Double</b><br>from €85</div>
+      <div><b>Superior King</b><br>from €120</div>
+      <div><b>Family Suite</b><br>from €175</div>
+      <div><b>Attic Loft</b><br>from €210</div>
+    </div>
+  </main>
+  <script src="/widget.js" data-api="" defer></script>
+</body>
+</html>
