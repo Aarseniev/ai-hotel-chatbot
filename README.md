@@ -24,7 +24,7 @@ still collects requests.
 | **WhatsApp** | Meta WhatsApp Cloud API webhook: verification, `X-Hub-Signature-256` check, de-duplication of Meta's retries, read receipts, replies sent in the background |
 | **Reception API** | list and confirm/cancel booking requests, list handoffs, hand a guest back to the bot |
 | **Safe by default** | tool inputs validated like any request (past dates, capacity, overbooking), rate limiting, honeypot on the form, guest text never changes the rules |
-| **Tests** | 15 tests, Claude replaced by a scripted fake: tool loop, tool errors, handoff, API outage fallback, refusals, webhook signature, admin API |
+| **Tests** | 17 tests, Claude replaced by a scripted fake: tool loop, tool errors, handoff, API outage fallback, refusals, webhook signature, admin API |
 
 ## How the AI part works
 

@@ -155,7 +155,7 @@ def create_app(settings: Settings | None = None, *, claude_client=None,
                         token: Annotated[str, Query(alias="hub.verify_token")] = "",
                         challenge: Annotated[str, Query(alias="hub.challenge")] = ""):
         expected = settings.whatsapp_verify_token
-        if mode == "subscribe" and expected and hmac.compare_digest(token, expected):
+        if mode == "subscribe" and expected and hmac.compare_digest(token.encode(), expected.encode()):
             return challenge
         raise HTTPException(403, "verification failed")
 

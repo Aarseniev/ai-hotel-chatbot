@@ -4,6 +4,8 @@ import json
 import os
 import shutil
 import tempfile
+import threading
+import time
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -275,6 +277,45 @@ class TestHttp(unittest.TestCase):
                                                                    "status": "read"}]}}]}]}
         self.assertEqual(parse_messages(payload), [])
         self.assertFalse(valid_signature("s", b"{}", None))
+
+
+class SlowClaude:
+    """Takes a moment to answer, like the real API."""
+
+    def __init__(self):
+        self.beta = self.messages = self
+
+    def create(self, **kwargs):
+        time.sleep(0.3)
+        return message([text("Noted.")])
+
+
+class RobustnessTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.db = os.path.join(self.tmp, "robust.db")
+
+    def test_two_quick_messages_are_both_remembered(self):
+        store = Store(self.db)
+        assistant = Assistant(HOTEL, store, SlowClaude())
+        threads = [threading.Thread(target=assistant.answer, args=("wa:1", "whatsapp", m))
+                   for m in ("My name is Anna", "Arriving on Friday")]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        history = json.dumps(store.history("wa:1"))
+        self.assertIn("My name is Anna", history)
+        self.assertIn("Arriving on Friday", history)
+        self.assertEqual(assistant._locks, {})          # nothing left behind
+
+    def test_non_ascii_token_and_signature_are_refused(self):
+        app = create_app(Settings(database=self.db, ai_enabled=False, whatsapp_verify_token="abc"))
+        r = TestClient(app).get("/webhook/whatsapp", params={
+            "hub.mode": "subscribe", "hub.verify_token": "é", "hub.challenge": "1"})
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(valid_signature("secret", b"{}", "sha256=é"))
 
 
 if __name__ == "__main__":

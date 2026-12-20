@@ -2,6 +2,9 @@
 
 import json
 import logging
+import threading
+from collections import Counter
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -49,12 +52,35 @@ class Assistant:
         self._system_static = SYSTEM_RULES.format(
             name=hotel.name, city=hotel.city, languages=", ".join(hotel.languages),
             facts=hotel.as_text())
+        self._locks: dict[str, threading.Lock] = {}
+        self._lock_users: Counter[str] = Counter()
+        self._locks_guard = threading.Lock()
+
+    @contextmanager
+    def _conversation(self, conv_id: str):
+        """One message of a conversation at a time; other conversations are not held up."""
+        with self._locks_guard:
+            lock = self._locks.setdefault(conv_id, threading.Lock())
+            self._lock_users[conv_id] += 1
+        try:
+            with lock:
+                yield
+        finally:
+            with self._locks_guard:
+                self._lock_users[conv_id] -= 1
+                if not self._lock_users[conv_id]:
+                    del self._lock_users[conv_id], self._locks[conv_id]
 
     # public ----------------------------------------------------------------
     def answer(self, conv_id: str, channel: str, text: str) -> Reply:
         text = (text or "").strip()[:2000]
         if not text:
             return Reply("Sorry, I didn't catch that. How can I help?", "rules")
+        # Two quick messages would otherwise read the same history and overwrite each other's.
+        with self._conversation(conv_id):
+            return self._answer(conv_id, channel, text)
+
+    def _answer(self, conv_id: str, channel: str, text: str) -> Reply:
         if self.store.is_handed_off(conv_id):
             return Reply("Our reception team has your conversation and will reply here shortly. "
                          f"For anything urgent, call {self.hotel.phone}.", "human", True)
